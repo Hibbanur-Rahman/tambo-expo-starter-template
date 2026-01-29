@@ -1,65 +1,200 @@
-# Welcome to your Expo app 👋
+# Tambo AI Expo Starter Template
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A ready-to-use Expo/React Native starter template integrated with **Tambo AI** for building intelligent mobile applications with conversational AI capabilities.
 
-## Get started
+## 🚀 Features
 
-To start the app, in your terminal run:
+- ✅ **Tambo AI Integration** - Pre-configured Tambo AI client with TypeScript SDK
+- ✅ **Chat Interface** - Beautiful, responsive chat UI component
+- ✅ **Cross-Platform** - Works on iOS, Android, and Web
+- ✅ **Expo Router** - File-based navigation with tabs
+- ✅ **TypeScript** - Full type safety throughout the app
+- ✅ **Dark Mode** - Built-in light/dark theme support
+- ✅ **Modern UI** - Clean, professional design with animations
 
-```bash
-npm run start
-```
+## 📋 Prerequisites
 
-In the output, you'll find options to open the app in:
+- Node.js 18+ installed
+- Expo CLI (`npm install -g expo-cli`)
+- Tambo AI API key ([Get one here](https://tambo.ai/dashboard))
 
-- [a development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [an Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [an iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🛠️ Getting Started
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Workflows
-
-This project is configured to use [EAS Workflows](https://docs.expo.dev/eas/workflows/get-started/) to automate some development and release processes. These commands are set up in [`package.json`](./package.json) and can be run using NPM scripts in your terminal.
-
-### Previews
-
-Run `npm run draft` to [publish a preview update](https://docs.expo.dev/eas/workflows/examples/publish-preview-update/) of your project, which can be viewed in Expo Go or in a development build.
-
-### Development Builds
-
-Run `npm run development-builds` to [create a development build](https://docs.expo.dev/eas/workflows/examples/create-development-builds/). Note - you'll need to follow the [Prerequisites](https://docs.expo.dev/eas/workflows/examples/create-development-builds/#prerequisites) to ensure you have the correct emulator setup on your machine.
-
-### Production Deployments
-
-Run `npm run deploy` to [deploy to production](https://docs.expo.dev/eas/workflows/examples/deploy-to-production/). Note - you'll need to follow the [Prerequisites](https://docs.expo.dev/eas/workflows/examples/deploy-to-production/#prerequisites) to ensure you're set up to submit to the Apple and Google stores.
-
-## Hosting
-
-Expo offers hosting for websites and API functions via EAS Hosting. See the [Getting Started](https://docs.expo.dev/eas/hosting/get-started/) guide to learn more.
-
-
-## Get a fresh project
-
-When you're ready, run:
+### 1. Clone and Install
 
 ```bash
-npm run reset-project
+# Navigate to the project
+cd tambo-expo-starter
+
+# Install dependencies
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Configure Tambo AI
 
-## Learn more
+1. Copy the environment example file:
 
-To learn more about developing your project with Expo, look at the following resources:
+   ```bash
+   cp .env.example .env
+   ```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+2. Open `.env` and add your Tambo AI API key:
 
-## Join the community
+   ```
+   EXPO_PUBLIC_TAMBO_API_KEY=your-actual-api-key-here
+   ```
 
-Join our community of developers creating universal apps.
+3. Get your API key from [Tambo AI Dashboard](https://tambo.ai/dashboard)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 3. Run the App
+
+```bash
+# Start development server
+npm start
+
+# Run on iOS
+npm run ios
+
+# Run on Android
+npm run android
+
+# Run on Web
+npm run web
+```
+
+## 📁 Project Structure
+
+```
+tambo-expo-starter/
+├── app/                      # Expo Router screens
+│   ├── (tabs)/
+│   │   ├── index.tsx         # Home screen
+│   │   ├── explore.tsx       # Explore screen
+│   │   ├── tambo.tsx         # Tambo AI chat screen ⭐
+│   │   └── _layout.tsx       # Tab navigation
+│   └── _layout.tsx           # Root layout
+├── components/
+│   ├── tambo-chat.tsx        # Tambo AI chat component ⭐
+│   └── ...                   # Other components
+├── lib/
+│   └── tambo-config.ts       # Tambo AI configuration ⭐
+├── constants/
+│   └── theme.ts              # App theming
+└── .env.example              # Environment variables template
+```
+
+## 🎨 Customization
+
+### Modify Tambo AI Configuration
+
+Edit `lib/tambo-config.ts` to customize:
+
+```typescript
+export const defaultTamboConfig = {
+  model: "gpt-4", // Change AI model
+  temperature: 0.7, // Adjust creativity (0-1)
+  maxTokens: 1000, // Maximum response length
+};
+```
+
+### Customize Chat UI
+
+The chat component is located at `components/tambo-chat.tsx`. You can:
+
+- Modify colors and styling
+- Add message formatting
+- Implement typing indicators
+- Add message timestamps
+- Integrate voice input
+
+### Add More AI Features
+
+Extend the Tambo AI integration by:
+
+- Adding text-to-speech
+- Implementing image generation
+- Creating AI-powered forms
+- Building recommendation systems
+
+## 🧪 Using Tambo AI in Your Components
+
+```typescript
+import { tamboClient } from "@/lib/tambo-config";
+
+async function generateText() {
+  const response = await tamboClient.chat.completions.create({
+    messages: [{ role: "user", content: "Hello!" }],
+    model: "gpt-4",
+  });
+
+  console.log(response.choices[0].message.content);
+}
+```
+
+## 📱 Building for Production
+
+### Create Development Build
+
+```bash
+npm run development-builds
+```
+
+### Deploy to Production
+
+```bash
+npm run deploy
+```
+
+### Build for Specific Platform
+
+```bash
+# iOS App Store
+npx eas build --platform ios --profile production
+
+# Google Play Store
+npx eas build --platform android --profile production
+```
+
+## 🔧 Troubleshooting
+
+### API Key Issues
+
+- Ensure your `.env` file is in the root directory
+- Verify the API key is correct in [Tambo AI Dashboard](https://tambo.ai/dashboard)
+- Restart the development server after changing `.env`
+
+### Build Errors
+
+- Run `npx expo doctor` to check for issues
+- Clear cache: `npx expo start --clear`
+- Reinstall dependencies: `rm -rf node_modules && npm install`
+
+### Web Platform Issues
+
+- Ensure `react-dom` and `react-native-web` are installed
+- Check that web dependencies are compatible with Expo SDK version
+
+## 📚 Resources
+
+- [Tambo AI Documentation](https://docs.tambo.ai)
+- [Expo Documentation](https://docs.expo.dev)
+- [React Native Documentation](https://reactnative.dev)
+- [Expo Router Documentation](https://docs.expo.dev/router/introduction/)
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is licensed under the 0BSD License - see the LICENSE file for details.
+
+## 💬 Support
+
+- [Tambo AI Support](https://tambo.ai/support)
+- [Expo Community](https://forums.expo.dev)
+- [GitHub Issues](https://github.com/your-repo/issues)
+
+---
+
+**Happy Building with Tambo AI! 🚀**
